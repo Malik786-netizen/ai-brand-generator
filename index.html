@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Brand Name & Logo Generator</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f5f5f5;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:400px;
+margin:auto;
+box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+cursor:pointer;
+background:black;
+color:white;
+border:none;
+}
+
+.logo{
+font-size:40px;
+font-weight:bold;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI Brand Generator</h2>
+
+<input id="keyword" placeholder="Enter niche (example: fitness, tech)" />
+
+<button onclick="generate()">Generate Brand</button>
+
+<h3 id="brandName"></h3>
+<p id="tagline"></p>
+
+<div class="logo" id="logoPreview"></div>
+
+</div>
+
+<script>
+
+const prefixes = [
+"Neo","Ultra","Prime","Hyper","Next","Bright","Nova","Quantum","Turbo"
+]
+
+const suffixes = [
+"ify","io","ly","ster","labs","hub","works","zone","flow"
+]
+
+const taglines = [
+"Build your future",
+"Designed for success",
+"Smart solutions",
+"Innovation simplified",
+"Power your ideas",
+"Next generation tools"
+]
+
+function generate(){
+
+let keyword = document.getElementById("keyword").value
+
+let prefix = prefixes[Math.floor(Math.random()*prefixes.length)]
+let suffix = suffixes[Math.floor(Math.random()*suffixes.length)]
+
+let brand = prefix + keyword + suffix
+
+let tagline = taglines[Math.floor(Math.random()*taglines.length)]
+
+document.getElementById("brandName").innerText = brand
+document.getElementById("tagline").innerText = tagline
+document.getElementById("logoPreview").innerText = brand.charAt(0)
+
+}
+
+</script>
+
+</body>
+</html>
